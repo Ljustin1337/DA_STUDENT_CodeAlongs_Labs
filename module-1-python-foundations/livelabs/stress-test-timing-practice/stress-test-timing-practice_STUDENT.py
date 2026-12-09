@@ -35,16 +35,33 @@ SUBMIT
 import random  # Python's built-in module for random values
 
 # TODO: paste your class here (or the sample LibraryTool from the slides)
+class LibraryTool: 
+    def __init__(self, tool_name, quality_available, requires_inspetion):
+        self.tool_name = tool_name
+        self.quality_available = quality_available
+        self.requires_inspetion = requires_inspetion
 
-
+    def is_available(self):
+        return self.quality_available > 0 
+    
 def make_batch(size):
-    # TODO: make an empty list called batch
-    # TODO: loop `size` times with: for i in range(size):
+        # TODO: make an empty list called batch
+    tools = []
+        # TODO: loop `size` times with: for i in range(size):
+    for i in range(size):
+        tools.append(LibraryTool("Tool{i}", random.randint(0,5),random.choice([True, False])))
+    return tools 
+
+small_batch = make_batch(10)
+med_batch = make_batch(1000)
+large_batch = make_batch(100000)
+
+print(len(small_batch), len(med_batch), len(large_batch))
     # TODO: inside the loop, create one object and append it to batch
     # TODO: give each object a unique name, e.g. f"Tool{i}"
     # TODO: use random.randint(0, 5) for any number attribute
     # TODO: after the loop, return batch
-    pass
+    
 
 
 # TODO: small_batch = make_batch(10)
@@ -55,23 +72,35 @@ def make_batch(size):
 # Same two functions Day 16's lecture wrote over SupplyItem - now over your
 # own class and a much bigger batch.
 
-def find_by_name_linear(batch, name):
+def find_by_name_linear(tools, name):
     # TODO: loop over batch, one object at a time
+    for tool in tools: 
+        if tool.tool_name == name :
+            return tool
+    return None
+
     # TODO: if the object's name equals name, return the object
     # TODO: after the loop, return None (nothing matched)
     pass
 
 
-def build_lookup(batch):
+def build_lookup(tools):
+    return {tool.tool_name: tool for tool in tools}
     # TODO: return a dict: {obj.name: obj for obj in batch}
     # TODO: (use your class's real name attribute, e.g. tool_name)
     pass
 
+lookup = build_lookup(large_batch)
+print(find_by_name_linear(large_batch,'Tool99999').tool_name)
+
+print(lookup.get('Tool99999').tool_name)
 
 # TODO: lookup = build_lookup(large_batch)
 # TODO: pick a name you know is in large_batch, like "Tool99999"
 # TODO: print what find_by_name_linear returns for that name
+print(lookup.get("Tool 99999").tool_name )
 # TODO: print what lookup.get() returns for the same name
+
 # TODO: check both printed lines show the same object
 
 # ===== Step 3: Put a Stopwatch on Both Searches at All Three Sizes and Record the Numbers =====
@@ -81,13 +110,21 @@ def build_lookup(batch):
 import time  # Python's built-in module; time.perf_counter() is new
 
 # TODO: predict first: which time grows with size? Write it here:
-# Prediction:
-
+# Prediction: The large should grow in size and the medium should stay flat. 
+pairs = [len(small_batch, small_batch),
+         len(med_batch, med_batch),
+         len(large_batch, large_batch)
+         ]
 # TODO: make a list of (size, batch) pairs for your three batches
+for size, batch in pairs:
 # TODO: loop over that list: for size, batch in pairs:
+    lookup = build_lookup(batch)
 # TODO:   lookup = build_lookup(batch)
+    start = time.perf_counter()
 # TODO:   start = time.perf_counter()
+    find_by_name_linear(batch,"NotThere")
 # TODO:   run find_by_name_linear(batch, "NotThere")
+
 # TODO:   linear_time = time.perf_counter() - start
 # TODO:   time lookup.get("NotThere") the same way, as dict_time
 # TODO:   print(size, linear_time, dict_time)

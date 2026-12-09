@@ -40,6 +40,7 @@ SUBMIT
 # ===== Step 2: Decide Your Attributes, Each With a Reason From the Scenario =====
 
 # Your answer:
+
 # Tool - class 
 # current_borrower: Tracks the name of the person who currently has the tool checked out so we know who to contact to get it back.
 # tool_type: Categorizes the tool (e.g., gardening, power tool, hand tool) to help users search the inventory.
@@ -55,6 +56,7 @@ SUBMIT
 
 # TODO: Write __init__ and a Method, From Scratch
 
+
 class Tool:
     def __init__(self, name, tool_type):
         self.name = name
@@ -66,6 +68,7 @@ class Tool:
     def out_time(self, lent_to):
         self.current_borrower = lent_to
         self.in_storage = False
+
 
         
     
