@@ -16,6 +16,7 @@ with open(DATA_FILE) as f:
 names = []
 bikes = []
 # TODO: loop over `stations`; append each one's "name" to `names`
+
 for station in stations: 
     names.append(station["name"])
 # TODO: append the same station's "bikes_available" to `bikes`
@@ -31,12 +32,23 @@ for i in range(len(names)):
     print(names[i], "|", bikes[i], "bikes")
 
 # Step 1, answer 1:
+# The station location is in the 1st column as a string, and the
+# 2nd column is an int. The bike values at the end were incorrect,
+# and a station from the JSON file was missing.
 #
 # Step 1, answer 2:
-#
+# When .pop(2) runs, it removes the item at index 2, which is the
+# 3rd element of `names`, since lists start counting at 0. The value
+# gets thrown out because we don't store it anywhere. If we wanted to
+# save the value for later, we could use removed_stations = names.pop(2).
+# Each item after index 2 then shifts to the left by one to fill the gap,
+# so index 3 becomes index 2, index 4 becomes index 3, and so on until
+# the end of the list. So every value from index 2 onward, after the
+# first 2 prints, would be incorrect compared to the dataset.
+# 
 # Step 1, answer 3:
-#
-
+# (Amsterdam Ave & W 125 St | 2 bikes) should be 33 bikes available.
+# This is the count that was printed incorrectly.
 
 # Step 2: Define the Station Class and Prove Two Instances Are Independent
 class Station:
@@ -86,7 +98,7 @@ print("after:", busy.needs_restock(), quiet.needs_restock())
 # Step 2, answer 4:
 #
 
-
+ 
 # ===== Day 2 =====
 
 # Step 3: Add `__str__` and Find Out Which of Four Prints It Changes
